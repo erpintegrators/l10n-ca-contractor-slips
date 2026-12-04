@@ -55,7 +55,7 @@ facts = f'''<section class="mb-4">
 <h2>Release details</h2>
 <p>Version <span itemprop="softwareVersion">{escape(version)}</span>, stable release.</p>
 <p itemprop="softwareRequirements">Requires Odoo {escape(major)} Community or Enterprise, on Odoo.sh or your own server. Odoo Online is not supported.</p>
-<p><span itemprop="offers" itemscope="" itemtype="https://schema.org/Offer">Module price: <span itemprop="price">{escape(price)}</span> <span itemprop="priceCurrency">{escape(currency)}</span>.</span> Hosting, Odoo subscriptions and separately agreed services are excluded.</p>
+<p>The Odoo Apps price is {"US$" if currency == "USD" else currency + " "}{escape(price)} for this Odoo version. Hosting, Odoo subscriptions and separately agreed services are excluded.</p>
 <p>Published by ERPintegrators.com, by <span itemprop="publisher" itemscope="" itemtype="https://schema.org/Organization"><span itemprop="name">Solvync Inc.</span></span>. Check every slip against your records before filing.</p>
 </section>
 '''
