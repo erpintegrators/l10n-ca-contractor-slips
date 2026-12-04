@@ -1,3 +1,7 @@
+## 19.0.1.6
+
+- The Odoo Apps listing has a new cover image and states the price: US$199 for this Odoo version. The module is otherwise unchanged.
+
 ## 19.0.1.5
 
 - Add optional two-sided recipient slips with matching English or French instructions and paired batch pages.
