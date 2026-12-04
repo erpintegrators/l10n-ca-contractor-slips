@@ -65,7 +65,7 @@ localization and the setup described below.
 
 ### What does the module cost?
 
-The Odoo Apps price is **US$199** for this Odoo version. The LGPL-3 license remains in place,
+The Odoo Apps price is **US$199** for this Odoo version. Odoo Apps converts the price through euros, so the dollar amount at checkout can vary slightly. The LGPL-3 license remains in place,
 and the source repository is public. Hosting and Odoo subscriptions are separate. Bug fixes and
 configuration advice follow the Odoo Apps support terms; installation, customization and other
 services are quoted separately. Check each slip against your records before filing. Your business
