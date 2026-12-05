@@ -6,7 +6,7 @@
     "version": "18.0.1.7",
     "category": "Accounting/Localizations/Reporting",
     "author": "erpintegrators (Solvync Inc.)",
-    "website": "https://erpintegrators.com",
+    "website": "https://erpintegrators.com/odoo-t4a-t5018-slips/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=l10n_ca_contractor_slips",
     "support": "info@erpintegrators.com",
     "license": "LGPL-3",
     "images": ["static/description/banner.png"],
