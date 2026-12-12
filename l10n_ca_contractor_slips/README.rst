@@ -246,7 +246,7 @@ Uninstall leaves this security setting enabled.
    2027, then the **2027 package from 11 January 2027**, using Eastern
    time. The filing service date determines the package, independently
    of the tax year on the return. The draft return displays the default
-   package year. CRA's electronic filing service closes on 22 December
+   package year. CRA's electronic filing service closes on 23 December
    2026 and reopens on 11 January 2027; the module displays a notice
    during that period. Preparation is possible during the closure, but
    wait for the service to reopen before uploading. A custom schema
@@ -381,10 +381,7 @@ Known issues / Roadmap
   in the time zone set on the company's contact (UTC when none is set).
   Matching a credit note in a later year moves its effect into that
   year, so match credit notes before filing.
-- With Odoo Enterprise, a payment recorded without a journal entry that
-  covers both bills and credit notes is split across them by amount,
-  which can be off when their mixes differ. Check those slips' payment
-  lists before filing.
+
 - No tool yet removes SINs from final or filed returns once the six-year
   record period ends. Clearing a SIN from the contact leaves the copies
   on slips and in the stored CRA files.

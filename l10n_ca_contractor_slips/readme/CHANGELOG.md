@@ -1,3 +1,8 @@
+## 17.0.1.8
+
+- Apply CRA weekend and listed public-holiday rules to filing dates.
+- Correct the 2026 maintenance notice to start on 23 December.
+
 ## 17.0.1.7
 
 - The Odoo Apps listing has a new cover image and states the price: US$199 for this Odoo version. The module is otherwise unchanged.

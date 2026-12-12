@@ -92,7 +92,7 @@ to see SINs. Keep the restriction enabled. Uninstall leaves this security settin
    The default is CRA's **2026 submission package** until 10 January 2027, then the
    **2027 package from 11 January 2027**, using Eastern time. The filing service date determines
    the package, independently of the tax year on the return. The draft return displays the
-   default package year. CRA's electronic filing service closes on 22 December 2026 and reopens
+   default package year. CRA's electronic filing service closes on 23 December 2026 and reopens
    on 11 January 2027; the module displays a notice during that period. Preparation is possible
    during the closure, but wait for the service to reopen before uploading. A custom schema
    mirror overrides the automatic package selection; its administrator must maintain it.

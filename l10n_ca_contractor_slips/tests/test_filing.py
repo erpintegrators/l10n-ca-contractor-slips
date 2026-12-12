@@ -48,7 +48,7 @@ class TestFiling(L10nCaSlipsCommon):
             self._finalize(calendar)
 
     def test_due_dates(self):
-        self.assertEqual(self._return(compute=False).due_date, date(2027, 2, 28))
+        self.assertEqual(self._return(compute=False).due_date, date(2027, 3, 1))
         self.assertEqual(self._return("t5018", compute=False).due_date, date(2027, 6, 30))
 
     # Currency
