@@ -2945,8 +2945,8 @@ msgstr "Code d'accès Web"
 
 #. module: l10n_ca_contractor_slips
 #: model:ir.model.fields,help:l10n_ca_contractor_slips.field_l10n_ca_slip_return__due_date
-msgid "Calendar due date. Check CRA's next-business-day rule when it falls on a weekend or public holiday."
-msgstr "Date d'échéance au calendrier. Vérifiez la règle du jour ouvrable suivant de l'ARC si cette date tombe une fin de semaine ou un jour férié."
+msgid "Next business day using CRA-listed holidays and the payer province. Confirm any additional provincial holidays."
+msgstr "Jour ouvrable suivant selon les jours fériés publiés par l'ARC et la province du payeur. Confirmez les autres jours fériés provinciaux applicables."
 
 #. module: l10n_ca_contractor_slips
 #: model:ir.model.fields,help:l10n_ca_contractor_slips.field_res_company__l10n_ca_t5018_include_mixed_goods
@@ -3145,8 +3145,8 @@ msgstr "Le format de transmission par défaut de l'ARC suit la date du service, 
 
 #. module: l10n_ca_contractor_slips
 #: code:addons/l10n_ca_contractor_slips/models/l10n_ca_slip_return.py:0
-msgid "CRA's electronic filing service is closed from 22 December 2026 through 10 January 2027. You can prepare your records; upload only after the service reopens on 11 January 2027. New XML is checked against the 2027 package from that date."
-msgstr "Le service de transmission électronique de l'ARC est fermé du 22 décembre 2026 au 10 janvier 2027 inclusivement. Vous pouvez préparer vos dossiers; transmettez-les après la réouverture du service le 11 janvier 2027. Les nouveaux fichiers XML seront validés selon le schéma de 2027 à compter de cette date."
+msgid "CRA's electronic filing service is closed from 23 December 2026 through 10 January 2027. You can prepare your records; upload only after the service reopens on 11 January 2027. New XML is checked against the 2027 package from that date."
+msgstr "Le service de transmission électronique de l'ARC est fermé du 23 décembre 2026 au 10 janvier 2027 inclusivement. Vous pouvez préparer vos dossiers; transmettez-les après la réouverture du service le 11 janvier 2027. Les nouveaux fichiers XML seront validés selon le schéma de 2027 à compter de cette date."
 
 #. module: l10n_ca_contractor_slips
 #. odoo-python
@@ -3183,3 +3183,8 @@ msgstr "Case 061, Numéro de compte de programme du payeur : Le numéro de compt
 #: model_terms:ir.ui.view,arch_db:l10n_ca_contractor_slips.l10n_ca_slip_return_views
 msgid "Print with reverse instructions"
 msgstr "Imprimer avec les instructions au verso"
+
+#. module: l10n_ca_contractor_slips
+#: code:addons/l10n_ca_contractor_slips/models/l10n_ca_slip_engine.py:0
+msgid "Payment %(payment)s groups bills and credit notes without a journal entry. Its allocation cannot be determined. Use a payment journal with an outstanding payment account, reconcile the bills and credits, then recalculate the return."
+msgstr "Le paiement %(payment)s regroupe des factures et des notes de crédit sans écriture comptable. La répartition ne peut pas être établie. Utilisez un journal de paiement avec un compte de paiements en attente, rapprochez les factures et les notes de crédit, puis recalculez la déclaration."

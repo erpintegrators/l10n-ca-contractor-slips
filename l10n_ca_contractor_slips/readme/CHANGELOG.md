@@ -1,3 +1,10 @@
+## 19.0.1.7
+
+- Correct signed allocation of fully settled bill and credit groups without payment journal entries.
+- Stop calculation and finalization for ambiguous groups until their documents are reconciled.
+- Apply CRA weekend and listed public-holiday rules to filing dates.
+- Correct the 2026 maintenance notice to start on 23 December.
+
 ## 19.0.1.6
 
 - The Odoo Apps listing has a new cover image and states the price: US$199 for this Odoo version. The module is otherwise unchanged.
