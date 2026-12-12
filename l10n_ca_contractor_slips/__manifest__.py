@@ -3,7 +3,7 @@
 {
     "name": "T4A and T5018 Slips",
     "summary": "T4A box 048 and T5018 contractor tax slips for Odoo, with payment traces, CRA XML and recipient PDFs",
-    "version": "18.0.1.7",
+    "version": "18.0.1.8",
     "category": "Accounting/Localizations/Reporting",
     "author": "erpintegrators (Solvync Inc.)",
     "website": "https://erpintegrators.com/odoo-t4a-t5018-slips/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=l10n_ca_contractor_slips",

@@ -16,6 +16,7 @@ from odoo.tools import date_utils, email_normalize
 from odoo.tools.xml_utils import load_xsd_files_from_url
 
 from . import cra_format as fmt
+from .cra_calendar import filing_business_day
 from .l10n_ca_slip import RECIPIENT_FIELDS
 from .res_company import check_program_account
 
@@ -28,7 +29,7 @@ XSD_DEFAULT_URL = "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices
 XSD_2027_URL = "https://www.canada.ca/content/dam/cra-arc/serv-info/eservices/xmlschm1-27-1.zip"
 XSD_URLS = {"2026": XSD_DEFAULT_URL, "2027": XSD_2027_URL}
 CRA_2027_START = date(2027, 1, 11)
-CRA_MAINTENANCE_START = date(2026, 12, 22)
+CRA_MAINTENANCE_START = date(2026, 12, 23)
 XSD_ENTRY_POINTS = {"t4a": "T619_T4A.xsd", "t5018": "T619_T5018.xsd"}
 THRESHOLD = 500.0
 # Set only by the return's own steps (finalize, file, amend, back to draft).
@@ -109,7 +110,7 @@ class L10nCaSlipReturn(models.Model):
     due_date = fields.Date(
         string="Due date",
         compute="_compute_due_date",
-        help="Calendar due date. Check CRA's next-business-day rule when it falls on a weekend or public holiday.",
+        help="Next business day using CRA-listed holidays and the payer province. Confirm any additional provincial holidays.",
     )
 
     _sql_constraints = [
@@ -221,19 +222,20 @@ class L10nCaSlipReturn(models.Model):
             ("date_to", "!=", self.date_to),
         ])
 
-    @api.depends("slip_type", "date_to")
+    @api.depends("slip_type", "date_to", "company_id.state_id")
     def _compute_due_date(self):
         """T4A: the last day of February after the year. T5018: six months after the period ends."""
         for record in self:
             if not record.date_to:
                 record.due_date = False
-            elif record.slip_type == "t4a":
-                record.due_date = date_utils.end_of(date(record.date_to.year + 1, 2, 1), "month")
+                continue
+            if record.slip_type == "t4a":
+                due = date_utils.end_of(date(record.date_to.year + 1, 2, 1), "month")
             else:
                 due = record.date_to + relativedelta(months=6)
                 if record.date_to == date_utils.end_of(record.date_to, "month"):
                     due = date_utils.end_of(due, "month")
-                record.due_date = due
+            record.due_date = filing_business_day(due, record.company_id.state_id.code)
 
     @api.depends("xml_filename")
     def _compute_has_xml_file(self):
@@ -839,7 +841,7 @@ class L10nCaSlipReturn(models.Model):
         notice = False
         if CRA_MAINTENANCE_START <= today < CRA_2027_START:
             notice = self.env._(
-                "CRA's electronic filing service is closed from 22 December 2026 through 10 January 2027. "
+                "CRA's electronic filing service is closed from 23 December 2026 through 10 January 2027. "
                 "You can prepare your records; upload only after the service reopens on 11 January 2027. "
                 "New XML is checked against the 2027 package from that date."
             )

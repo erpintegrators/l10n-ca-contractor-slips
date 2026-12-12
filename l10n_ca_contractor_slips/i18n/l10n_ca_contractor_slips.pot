@@ -2596,7 +2596,7 @@ msgstr ""
 
 #. module: l10n_ca_contractor_slips
 #: model:ir.model.fields,help:l10n_ca_contractor_slips.field_l10n_ca_slip_return__due_date
-msgid "Calendar due date. Check CRA's next-business-day rule when it falls on a weekend or public holiday."
+msgid "Next business day using CRA-listed holidays and the payer province. Confirm any additional provincial holidays."
 msgstr ""
 
 #. module: l10n_ca_contractor_slips
@@ -2779,7 +2779,7 @@ msgstr ""
 
 #. module: l10n_ca_contractor_slips
 #: code:addons/l10n_ca_contractor_slips/models/l10n_ca_slip_return.py:0
-msgid "CRA's electronic filing service is closed from 22 December 2026 through 10 January 2027. You can prepare your records; upload only after the service reopens on 11 January 2027. New XML is checked against the 2027 package from that date."
+msgid "CRA's electronic filing service is closed from 23 December 2026 through 10 January 2027. You can prepare your records; upload only after the service reopens on 11 January 2027. New XML is checked against the 2027 package from that date."
 msgstr ""
 
 #. module: l10n_ca_contractor_slips
@@ -2816,4 +2816,9 @@ msgstr ""
 #. module: l10n_ca_contractor_slips
 #: model_terms:ir.ui.view,arch_db:l10n_ca_contractor_slips.l10n_ca_slip_return_views
 msgid "Print with reverse instructions"
+msgstr ""
+
+#. module: l10n_ca_contractor_slips
+#: code:addons/l10n_ca_contractor_slips/models/l10n_ca_slip_engine.py:0
+msgid "Payment %(payment)s groups bills and credit notes without a journal entry. Its allocation cannot be determined. Use a payment journal with an outstanding payment account, reconcile the bills and credits, then recalculate the return."
 msgstr ""

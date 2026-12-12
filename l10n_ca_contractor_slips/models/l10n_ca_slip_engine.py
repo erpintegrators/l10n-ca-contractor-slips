@@ -3,6 +3,7 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
+from odoo.exceptions import UserError
 
 VENDOR_DOCUMENT_TYPES = ("in_invoice", "in_refund", "in_receipt")
 MONEY_JOURNAL_TYPES = ("bank", "cash", "credit")
@@ -207,7 +208,8 @@ class L10nCaSlipEngine(models.AbstractModel):
         # user gets the same date.
         tz = bill.company_id.partner_id.tz or "UTC"
         refund_source = self._refund_ratio_source(bill, slip_type, include_mixed_goods)
-        moveless_left = sum(abs(p.amount_company_currency_signed) for p in self._moveless_payments(bill))
+        moveless = self._moveless_payments(bill).filtered(lambda p: p.date <= date_to)
+        moveless_left = sum(abs(self._moveless_payment_cash(bill, payment)) for payment in moveless)
         rows = []
         for line in bill.line_ids.filtered(lambda l_: l_.display_type == "payment_term"):
             for partial in line.matched_debit_ids | line.matched_credit_ids:
@@ -229,6 +231,8 @@ class L10nCaSlipEngine(models.AbstractModel):
                     # only the difference in mix, on the date the two were matched. A document
                     # reported on another slip type is left to that slip.
                     if self._effective_slip_type(other_move) != slip_type:
+                        continue
+                    if moveless & self._moveless_payments(other_move):
                         continue
                     matched_on = fields.Date.context_today(partial.with_context(tz=tz), partial.create_date)
                     rows.append((matched_on, other_move, partial.amount, "credit_note", False))
@@ -282,21 +286,63 @@ class L10nCaSlipEngine(models.AbstractModel):
         return original
 
     @api.model
-    def _cash_from_moveless_payments(self, bill, date_from, date_to):
-        """Payments recorded without a journal entry (bank journals with no outstanding account,
-        available with the accountant app). They count at their own date, once."""
+    def _moveless_allocation_error(self, payment):
+        return UserError(self.env._(
+            "Payment %(payment)s groups bills and credit notes without a journal entry. "
+            "Its allocation cannot be determined. Use a payment journal with an outstanding "
+            "payment account, reconcile the bills and credits, then recalculate the return.",
+            payment=payment.display_name,
+        ))
+
+    @api.model
+    def _moveless_payment_cash(self, bill, payment):
+        docs = payment.invoice_ids.filtered(lambda m: m.state == "posted" and m.move_type in VENDOR_DOCUMENT_TYPES)
+        credits = docs.filtered(lambda m: m.move_type == "in_refund")
+        if credits and docs - credits:
+            net = sum((-1 if d.move_type == "in_refund" else 1) * d.amount_total for d in docs)
+            sign = 1 if payment.payment_type == "outbound" else -1
+            other_payments = docs.matched_payment_ids.filtered(
+                lambda p: p != payment and p.state not in ("draft", "canceled", "cancel", "rejected"),
+            )
+            if (any(d.currency_id != payment.currency_id for d in docs)
+                    or payment.currency_id.is_zero(net)
+                    or payment.currency_id.compare_amounts(sign * payment.amount, net)
+                    or other_payments):
+                raise self._moveless_allocation_error(payment)
+            direction = -1 if bill.move_type == "in_refund" else 1
+            return direction * abs(payment.amount_company_currency_signed) * bill.amount_total / abs(net)
+        total = sum(abs(d.amount_total_signed) for d in docs) or 1.0
+        sign = 1 if payment.payment_type == "outbound" else -1
+        return sign * abs(payment.amount_company_currency_signed) * abs(bill.amount_total_signed) / total
+
+    @api.model
+    def _moveless_credit_source(self, bill, payment, slip_type, include_mixed_goods):
+        source = self._refund_ratio_source(bill, slip_type, include_mixed_goods)
+        if source or not (include_mixed_goods and bill.move_type == "in_refund"):
+            return source
+        invoices = payment.invoice_ids.filtered(
+            lambda m: m.state == "posted" and m.move_type in ("in_invoice", "in_receipt")
+            and self._effective_slip_type(m) == slip_type,
+        )
+        mixed = invoices.filtered(
+            lambda m: self._holds_goods(m) and any(self._bill_ratios(m, self._get_slip_tag(slip_type), True, slip_type)),
+        )
+        if mixed and len(invoices) != 1:
+            raise self._moveless_allocation_error(payment)
+        return mixed
+
+    @api.model
+    def _cash_from_moveless_payments(self, bill, date_from, date_to, slip_type="t4a", include_mixed_goods=False):
+        """Use signed document amounts for a fully settled bill and credit group."""
         result = []
         for payment in self._moveless_payments(bill).filtered(lambda p: date_from <= p.date <= date_to):
-            docs = payment.invoice_ids.filtered(lambda m: m.state == "posted" and m.move_type in VENDOR_DOCUMENT_TYPES)
-            doc_total = sum(abs(d.amount_total_signed) for d in docs) or 1.0
-            share = abs(bill.amount_total_signed) / doc_total
-            sign = 1 if payment.payment_type == "outbound" else -1
             result.append({
                 "date": payment.date,
-                "cash": sign * abs(payment.amount_company_currency_signed) * share,
+                "cash": self._moveless_payment_cash(bill, payment),
                 "payment_move_id": False,
                 "payment_id": payment.id,
                 "source": "payment",
+                "ratio_from": self._moveless_credit_source(bill, payment, slip_type, include_mixed_goods),
             })
         return result
 
@@ -363,7 +409,7 @@ class L10nCaSlipEngine(models.AbstractModel):
                     ))
                 continue
             cash_rows = self._cash_from_partials(bill, date_from, date_to, slip_type, include_mixed_goods)
-            cash_rows += self._cash_from_moveless_payments(bill, date_from, date_to)
+            cash_rows += self._cash_from_moveless_payments(bill, date_from, date_to, slip_type, include_mixed_goods)
             data = result[bill.commercial_partner_id.id]
             refunded = [row for row in cash_rows if row["source"] != "credit_note" and not row.get("ratio_from")]
             if whole_bill_credit and refunded and not (r_base or r_incl):

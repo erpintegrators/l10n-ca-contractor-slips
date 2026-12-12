@@ -21,9 +21,10 @@
 - A credit note applied to a bill counts on the day the two are matched, in the time zone set on
   the company's contact (UTC when none is set). Matching a credit note in a later year moves its
   effect into that year, so match credit notes before filing.
-- With Odoo Enterprise, a payment recorded without a journal entry that covers both bills and
-  credit notes is split across them by amount, which can be off when their mixes differ. Check
-  those slips' payment lists before filing.
+- Payments without journal entries can cover a fully settled group of bills and credit notes
+  in one currency. Partial groups, overlapping payments and ambiguous whole-bill credit allocations
+  require a payment journal with an outstanding payment account and reconciled documents.
+  Calculation and finalization stop with a message when that allocation cannot be established.
 - No tool yet removes SINs from final or filed returns once the six-year record period ends.
   Clearing a SIN from the contact leaves the copies on slips and in the stored CRA files.
 - The $500 test looks at box 048 alone. CRA adds up all T4A boxes, so a recipient who gets other
