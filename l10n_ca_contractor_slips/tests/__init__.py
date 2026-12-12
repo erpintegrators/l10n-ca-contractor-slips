@@ -26,3 +26,6 @@ from . import test_slip_return
 from . import test_t4a_engine
 from . import test_t5018_engine
 from . import test_workflow_guards
+
+from . import test_payment_groups
+from . import test_filing_calendar

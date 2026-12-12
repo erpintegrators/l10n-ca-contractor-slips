@@ -82,7 +82,7 @@ only.
    The default is CRA's **2026 submission package** until 10 January 2027, then the
    **2027 package from 11 January 2027**, using Eastern time. The filing service date determines
    the package, independently of the tax year on the return. The draft return displays the
-   default package year. CRA's electronic filing service closes on 22 December 2026 and reopens
+   default package year. CRA's electronic filing service closes on 23 December 2026 and reopens
    on 11 January 2027; the module displays a notice during that period. Preparation is possible
    during the closure, but wait for the service to reopen before uploading. A custom schema
    mirror overrides the automatic package selection; its administrator must maintain it.
@@ -114,3 +114,9 @@ The language follows the recipient contact. Print on Letter paper at actual size
 long-edge binding, and one PDF page per side. Turn off booklet printing and multiple pages per sheet.
 For a printer with manual duplex, follow its paper-reloading instructions and check one recipient
 before printing a batch. The standard Print slips action keeps its compact layout.
+
+For payments without journal entries, group bills and credit notes only when one payment settles
+all documents in their shared currency. For partial groups or documents in different currencies,
+configure the bank journal's outstanding payment account and reconcile each document before filing.
+Recalculate draft returns after upgrading. Review finalized or filed returns separately before
+making corrections; upgrading keeps their recorded amounts and files unchanged.

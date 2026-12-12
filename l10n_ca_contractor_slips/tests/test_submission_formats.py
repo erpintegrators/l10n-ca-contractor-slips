@@ -52,7 +52,7 @@ class TestSubmissionFormats(L10nCaSlipsCommon):
 
     def test_maintenance_notice_has_exact_boundaries(self):
         for instant, closed in (
-            ("2026-12-22 04:59:59", False), ("2026-12-22 05:00:00", True),
+            ("2026-12-23 04:59:59", False), ("2026-12-23 05:00:00", True),
             ("2027-01-11 04:59:59", True), ("2027-01-11 05:00:00", False),
         ):
             with freeze_time(instant):
