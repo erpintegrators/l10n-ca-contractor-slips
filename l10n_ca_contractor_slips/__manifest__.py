@@ -4,7 +4,8 @@
     "name": "T4A and T5018 Slips",
     "summary": (
         "Prepare T4A slips and T5018 slips in Odoo. Trace payments for Canadian contractor "
-        "tax slips, including T4A box 048. Export CRA XML and recipient PDFs."
+        "tax slips, including T4A box 048. Export CRA XML and recipient PDFs. "
+        "See the setup guide at erpintegrators.com/odoo-t4a-t5018-slips/."
     ),
     "version": "17.0.1.8",
     "category": "Accounting/Localizations/Reporting",
