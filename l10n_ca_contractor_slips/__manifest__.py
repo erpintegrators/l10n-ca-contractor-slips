@@ -2,10 +2,13 @@
 # License LGPL-3.0 (https://www.gnu.org/licenses/lgpl-3.0).
 {
     "name": "T4A and T5018 Slips",
-    "summary": "T4A box 048 and T5018 contractor tax slips for Odoo, with payment traces, CRA XML and recipient PDFs",
+    "summary": (
+        "Prepare T4A slips and T5018 slips in Odoo. Trace payments for Canadian contractor "
+        "tax slips, including T4A box 048. Export CRA XML and recipient PDFs."
+    ),
     "version": "19.0.1.7",
     "category": "Accounting/Localizations/Reporting",
-    "author": "erpintegrators (Solvync Inc.)",
+    "author": "ERP Integrators (Solvync Inc.)",
     "website": "https://erpintegrators.com/odoo-t4a-t5018-slips/?utm_source=odoo_apps&utm_medium=referral&utm_campaign=l10n_ca_contractor_slips",
     "support": "info@erpintegrators.com",
     "license": "LGPL-3",
